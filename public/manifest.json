@@ -1,0 +1,16 @@
+{
+  "name": "Sourcing Tracker",
+  "short_name": "Tracker",
+  "description": "Personal export sourcing & order tracking tool",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/next.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

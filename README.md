@@ -1,45 +1,48 @@
-# LearnEPMS EPMS (Enterprise Procurement Management System)
+# Sourcing Tracker (EPMS)
 
-An enterprise-grade SaaS platform built for export sourcing, handling dynamic product specifications, multi-tenant workflows, and rigorous audit trails.
+Ek personal tool jo export sourcing ka pura kaam (Client requirement → Factory RFQ → Rate compare → Client quotation → Order → Delivery tracking) ek jagah manage karta hai. Sirf ek hi user (aap) ke liye — no client/factory login.
+
+Poora business flow aur data model: [`docs/PROJECT-PLAN.md`](./docs/PROJECT-PLAN.md)
 
 ## Tech Stack
-- **Framework:** Next.js 15 (App Router)
-- **Database:** PostgreSQL (Supabase) + Prisma ORM
+- **Framework:** Next.js 15 (App Router), PWA-ready
+- **Database:** MongoDB (Atlas) + Mongoose
+- **Auth:** NextAuth (credentials — sirf aapka apna login)
 - **Styling:** TailwindCSS
 - **Validation:** Zod
-- **Architecture:** Clean Architecture (Repository/Service pattern), Domain Events, Unified Activity Engine.
 
 ## Getting Started
 
-1. **Install Dependencies**
+1. **Install dependencies**
    ```bash
    nvm use 20
    npm install
    ```
 
-2. **Environment Variables**
-   Create a `.env` file (see `.env.example`).
-   ```env
-   DATABASE_URL="postgresql://postgres:password@localhost:5432/epms"
-   NEXT_PUBLIC_SUPABASE_URL="..."
-   NEXT_PUBLIC_SUPABASE_ANON_KEY="..."
-   ```
-
-3. **Database Setup**
+2. **Environment variables**
    ```bash
-   npx prisma generate
-   npx prisma db push
-   npx ts-node prisma/seed.ts
+   cp .env.example .env.local
+   ```
+   Fill in:
+   - `MONGODB_URI` — MongoDB Atlas connection string (free tier se shuru kar sakte ho)
+   - `NEXTAUTH_SECRET` — `openssl rand -base64 32` se generate karo
+   - `NEXTAUTH_URL` — local mein `http://localhost:3000`
+
+3. **Create your login**
+   ```bash
+   npm run seed:admin -- your@email.com yourPassword "Your Name"
    ```
 
-4. **Run Development Server**
+4. **Run dev server**
    ```bash
    npm run dev
    ```
+   `http://localhost:3000/login` par jaake login karo.
 
-## Architecture Documentation
-Refer to `docs/architecture/adr/` for in-depth Architectural Decision Records:
-- Multi-Tenancy (ADR-001)
-- Activity Engine (ADR-002)
-- Dynamic Product Specs (ADR-003)
-- Audit & Soft Delete (ADR-005, ADR-006)
+## Current Status (Phase 1)
+- ✅ MongoDB models: Client, Product, Factory, Requirement (with embedded factory-quote comparison + notes), Order, admin User
+- ✅ Login (NextAuth, single user) + all routes protected by middleware
+- ✅ PWA manifest scaffold
+- ⏳ Next: Requirement creation flow, Compare Rates screen, Client PDF quotation, Order tracking, Dashboard reminders
+
+See `docs/PROJECT-PLAN.md` for full roadmap (Phase 1–8).
